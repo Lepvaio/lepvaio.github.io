@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCPE 0.6.1 Modded Wiki</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2b2b2e;color:#fff;font:21px/1.35 'VT323',monospace;image-rendering:pixelated}
+#wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{text-align:center;font-size:46px;line-height:1;margin:24px 0;text-shadow:4px 4px 0 #3f3f3f}
+nav{text-align:center}
+nav a,.btn{display:inline-block;margin:4px;padding:8px 18px;background:#7a7a7a;color:#fff;text-decoration:none;border:2px solid #000;box-shadow:inset 3px 3px 0 #a9a9a9,inset -3px -3px 0 #555;text-shadow:2px 2px 0 #333}
+nav a:hover,nav a:focus,nav a.on,.btn:hover,.btn:focus{background:#7d87be;color:#ffffa0;box-shadow:inset 3px 3px 0 #a7b0e0,inset -3px -3px 0 #555e8c}
+main{margin-top:14px;padding:6px 20px 18px;background:#c6c6c6;color:#333;border:3px solid #000;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555;word-wrap:break-word}
+h2{font-size:32px;margin:14px 0 8px}
+.slot{background:#8b8b8b;color:#fff;padding:8px 14px;margin:10px 0;border:3px solid;border-color:#373737 #fff #fff #373737}
+.slot h3{margin:0;color:#ffff55;text-shadow:2px 2px 0 #3f3f15}
+footer{text-align:center;padding:16px;text-shadow:2px 2px 0 #000}
+</style>
+</head>
+<body>
+<div id="wrap">
+<h1>MCPE 0.6.1 Modded<br>ARMv6 Wiki</h1>
+<nav id="nav"></nav>
+<main id="page"></main>
+<footer>Fan project, không liên kết với Mojang hay Microsoft.</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  // Nền đá cuội bảng sâu tự vẽ (pixel 16x16)
+  var c=document.createElement('canvas'),g=c.getContext('2d'),p=[],x,y,i,n=16;
+  c.width=c.height=n;
+  var seeds=[[2,2],[9,1],[13,6],[5,7],[10,10],[2,12],[7,14],[14,13]];
+  for(y=0;y<n;y++)for(x=0;x<n;x++){
+    var a=999,b=999,id=0;
+    for(i=0;i<seeds.length;i++){
+      var dx=Math.abs(x-seeds[i][0]),dy=Math.abs(y-seeds[i][1]);
+      dx=Math.min(dx,n-dx);dy=Math.min(dy,n-dy);
+      var d=Math.sqrt(dx*dx+dy*dy);
+      if(d<a){b=a;a=d;id=i}else if(d<b)b=d;
+    }
+    var v=b-a<1?38:62+(id%3)*9+((x*7+y*13)%5)*3;
+    g.fillStyle='rgb('+v+','+v+','+(v+4)+')';g.fillRect(x,y,1,1);
+  }
+  // Phóng to 4x
+  var big=document.createElement('canvas'),bg=big.getContext('2d');
+  big.width=big.height=64;bg.imageSmoothingEnabled=false;bg.drawImage(c,0,0,64,64);
+  document.body.style.backgroundImage='url('+big.toDataURL()+')';
+  // Nếu có assets/bg.png thì dùng ảnh đó
+  var img=new Image();
+  img.onload=function(){document.body.style.backgroundImage='url(assets/bg.png)';document.body.style.backgroundSize='64px'};
+  img.src='assets/bg.png';
+
+  function show(){
+    var key=location.hash.slice(1);
+    if(!PAGES[key])key='home';
+    var html='',k;
+    for(k in PAGES)html+='<a href="#'+k+'"'+(k===key?' class="on"':'')+'>'+PAGES[k].name+'</a>';
+    document.getElementById('nav').innerHTML=html;
+    document.getElementById('page').innerHTML='<h2>'+PAGES[key].name+'</h2>'+PAGES[key].body;
+  }
+  window.onhashchange=show;show();
+})();
+</script>
+</body>
+</html>
